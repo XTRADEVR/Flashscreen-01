@@ -3,127 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Frame YT Shorts - Merah Putih</title>
+<title>Frame Shorts - Merah Putih</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{
-    background:#0a0a0a;
+    background:#000;
     display:flex;
     justify-content:center;
     align-items:center;
     min-height:100vh;
-    font-family: Arial, sans-serif;
-    overflow:hidden;
   }
   /* SIZE YT SHORTS 1080x1920 = 9:16 */
-  .shorts-frame{
-    position:relative;
-    width:min(90vw, 540px);
+  .frame{
+    width:min(92vw, 540px);
     aspect-ratio:9/16;
-    background:#111;
-    overflow:hidden;
-    flex-shrink:0;
-    border-radius:18px;
-    box-shadow: 0 0 0 1px rgba(255,255,255,.15), 0 20px 60px rgba(255,0,0,.35);
+    padding:10px;
+    background: repeating-linear-gradient(
+      45deg,
+      #FF0000 0px, #FF0000 40px,
+      #FFFFFF 40px, #FFFFFF 80px
+    );
+    background-size:200% 200%;
+    animation: jalan 1.2s linear infinite;
   }
-  /* AREA VIDEO */
-  .video-area{
-    position:absolute;
-    inset:14px;
+  @keyframes jalan{
+    0%{ background-position: 0 0; }
+    100%{ background-position: 113px 0; }
+  }
+  .video{
+    width:100%;
+    height:100%;
     background:#000;
-    border-radius:12px;
     display:flex;
     justify-content:center;
     align-items:center;
-    color:#fff;
-    text-align:center;
-    z-index:1;
-    overflow:hidden;
-  }
-  .video-area span{
-    opacity:.35;
+    color:#555;
+    font-family:Arial, sans-serif;
     font-size:14px;
     letter-spacing:2px;
-    line-height:1.6;
-  }
-  /* BINGKAI MERAH PUTIH BERGERAK */
-  .border-anim{
-    position:absolute;
-    inset:0;
-    z-index:2;
-    pointer-events:none;
-    border-radius:18px;
-    padding:7px;
-    background: conic-gradient(
-      from 0deg,
-      #E4002B 0deg, #E4002B 60deg,
-      #FFFFFF 60deg, #FFFFFF 120deg,
-      #E4002B 120deg, #E4002B 180deg,
-      #FFFFFF 180deg, #FFFFFF 240deg,
-      #E4002B 240deg, #E4002B 300deg,
-      #FFFFFF 300deg, #FFFFFF 360deg
-    );
-    animation: spin 3.5s linear infinite;
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-  }
-  @keyframes spin{
-    to{ transform: rotate(360deg); }
-  }
-  /* GLOW MERAH PUTIH HALUS */
-  .glow{
-    position:absolute;
-    inset:-2px;
-    z-index:0;
-    border-radius:20px;
-    background: linear-gradient(45deg, #E4002B, #fff, #E4002B, #fff);
-    background-size:300% 300%;
-    animation: glowMove 4s ease infinite;
-    filter: blur(18px);
-    opacity:.55;
-  }
-  @keyframes glowMove{
-    0%{ background-position: 0% 50%; }
-    50%{ background-position: 100% 50%; }
-    100%{ background-position: 0% 50%; }
-  }
-  /* DOT MERAH PUTIH DI POJOK */
-  .dot{
-    position:absolute;
-    width:10px;height:10px;
-    border-radius:50%;
-    z-index:3;
-    box-shadow: 0 0 8px rgba(0,0,0,.6);
-    animation: pulse 1.4s ease-in-out infinite;
-  }
-  .dot.red{ background:#E4002B; }
-  .dot.white{ background:#fff; }
-  .dot.tl{ top:4px; left:4px; }
-  .dot.tr{ top:4px; right:4px; animation-delay:.2s; }
-  .dot.bl{ bottom:4px; left:4px; animation-delay:.4s; }
-  .dot.br{ bottom:4px; right:4px; animation-delay:.6s; }
-  @keyframes pulse{
-    0%,100%{ transform:scale(1); opacity:1; }
-    50%{ transform:scale(1.5); opacity:.6; }
+    text-align:center;
   }
 </style>
 </head>
 <body>
 
-  <div class="shorts-frame">
-    <div class="glow"></div>
-
-    <div class="video-area">
-      <span>TARO VIDEO LU DI SINI<br>1080 x 1920</span>
-    </div>
-
-    <div class="border-anim"></div>
-
-    <div class="dot red tl"></div>
-    <div class="dot white tr"></div>
-    <div class="dot white bl"></div>
-    <div class="dot red br"></div>
+  <div class="frame">
+    <div class="video">TARO VIDEO LU DI SINI<br>1080 x 1920</div>
   </div>
 
 </body>
