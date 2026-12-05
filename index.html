@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Frame YT Shorts - Warning</title>
+<title>Frame YT Shorts - Merah Putih</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{
-    background:#000;
+    background:#0a0a0a;
     display:flex;
     justify-content:center;
     align-items:center;
@@ -18,17 +18,20 @@
   /* SIZE YT SHORTS 1080x1920 = 9:16 */
   .shorts-frame{
     position:relative;
-    width: min(90vw, 540px);
-    aspect-ratio: 9 / 16;
+    width:min(90vw, 540px);
+    aspect-ratio:9/16;
     background:#111;
     overflow:hidden;
     flex-shrink:0;
+    border-radius:18px;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.15), 0 20px 60px rgba(255,0,0,.35);
   }
-  /* AREA VIDEO DI TENGAH */
+  /* AREA VIDEO */
   .video-area{
     position:absolute;
-    inset: 22px;
+    inset:14px;
     background:#000;
+    border-radius:12px;
     display:flex;
     justify-content:center;
     align-items:center;
@@ -41,91 +44,86 @@
     opacity:.35;
     font-size:14px;
     letter-spacing:2px;
+    line-height:1.6;
   }
-  /* BINGKAI WARNING BERGERAK */
-  .warning-border{
+  /* BINGKAI MERAH PUTIH BERGERAK */
+  .border-anim{
     position:absolute;
     inset:0;
     z-index:2;
     pointer-events:none;
-    padding: 11px;
-    background: repeating-linear-gradient(
-      -45deg,
-      #FFD400 0px, #FFD400 28px,
-      #000 28px, #000 56px
+    border-radius:18px;
+    padding:7px;
+    background: conic-gradient(
+      from 0deg,
+      #E4002B 0deg, #E4002B 60deg,
+      #FFFFFF 60deg, #FFFFFF 120deg,
+      #E4002B 120deg, #E4002B 180deg,
+      #FFFFFF 180deg, #FFFFFF 240deg,
+      #E4002B 240deg, #E4002B 300deg,
+      #FFFFFF 300deg, #FFFFFF 360deg
     );
-    background-size: 200% 200%;
-    animation: warningMove 1s linear infinite;
+    animation: spin 3.5s linear infinite;
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
   }
-  @keyframes warningMove{
-    0%{ background-position: 0 0; }
-    100%{ background-position: 80px 0; }
+  @keyframes spin{
+    to{ transform: rotate(360deg); }
   }
-  /* EFEK KEDIP DI POJOK */
-  .corner{
+  /* GLOW MERAH PUTIH HALUS */
+  .glow{
     position:absolute;
-    width:70px;height:70px;
+    inset:-2px;
+    z-index:0;
+    border-radius:20px;
+    background: linear-gradient(45deg, #E4002B, #fff, #E4002B, #fff);
+    background-size:300% 300%;
+    animation: glowMove 4s ease infinite;
+    filter: blur(18px);
+    opacity:.55;
+  }
+  @keyframes glowMove{
+    0%{ background-position: 0% 50%; }
+    50%{ background-position: 100% 50%; }
+    100%{ background-position: 0% 50%; }
+  }
+  /* DOT MERAH PUTIH DI POJOK */
+  .dot{
+    position:absolute;
+    width:10px;height:10px;
+    border-radius:50%;
     z-index:3;
-    pointer-events:none;
+    box-shadow: 0 0 8px rgba(0,0,0,.6);
+    animation: pulse 1.4s ease-in-out infinite;
   }
-  .corner::before{
-    content:"⚠";
-    position:absolute;
-    inset:0;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:38px;
-    color:#FFD400;
-    text-shadow: 0 0 10px #000, 0 0 4px #000;
-    animation: blink 0.8s steps(2) infinite;
+  .dot.red{ background:#E4002B; }
+  .dot.white{ background:#fff; }
+  .dot.tl{ top:4px; left:4px; }
+  .dot.tr{ top:4px; right:4px; animation-delay:.2s; }
+  .dot.bl{ bottom:4px; left:4px; animation-delay:.4s; }
+  .dot.br{ bottom:4px; right:4px; animation-delay:.6s; }
+  @keyframes pulse{
+    0%,100%{ transform:scale(1); opacity:1; }
+    50%{ transform:scale(1.5); opacity:.6; }
   }
-  .corner.tl{top:0;left:0}
-  .corner.tr{top:0;right:0}
-  .corner.bl{bottom:0;left:0}
-  .corner.br{bottom:0;right:0}
-  @keyframes blink{
-    0%,49%{opacity:1}
-    50%,100%{opacity:.2}
-  }
-  /* TULISAN WARNING ATAS BAWAH - OPSIONAL */
-  .top-label, .bottom-label{
-    position:absolute;
-    left:0;right:0;
-    height:22px;
-    z-index:2;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:11px;
-    font-weight:900;
-    letter-spacing:4px;
-    color:#000;
-    background:#FFD400;
-  }
-  .top-label{top:0}
-  .bottom-label{bottom:0}
 </style>
 </head>
 <body>
 
   <div class="shorts-frame">
-    <div class="top-label">⚠ WARNING ⚠ WARNING ⚠ WARNING ⚠</div>
-    <div class="bottom-label">⚠ WARNING ⚠ WARNING ⚠ WARNING ⚠</div>
+    <div class="glow"></div>
 
     <div class="video-area">
       <span>TARO VIDEO LU DI SINI<br>1080 x 1920</span>
     </div>
 
-    <div class="warning-border"></div>
+    <div class="border-anim"></div>
 
-    <div class="corner tl"></div>
-    <div class="corner tr"></div>
-    <div class="corner bl"></div>
-    <div class="corner br"></div>
+    <div class="dot red tl"></div>
+    <div class="dot white tr"></div>
+    <div class="dot white bl"></div>
+    <div class="dot red br"></div>
   </div>
 
 </body>
